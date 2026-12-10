@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LobiStreaming | Uma marca Flloro Group</title>
+<title>Lobi Streaming | Flloro Group</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -304,28 +304,66 @@
     .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
     .flloro-text { font-size: 26px; }
   }
+
+  /* Flloro premium visual system */
+  :root { --bg:#09090d; --surface:#14141a; --surface-hover:#1c1c24; --primary:#C000FF; --text:#EDEDF0; --text-muted:#A1A1AA; --border:#25252d; --flloro-purple:#C000FF; --flloro-gray:#A1A1AA; --flloro-white:#EDEDF0; }
+  body { background:radial-gradient(ellipse at 50% 0%,#1a1021 0%,#09090d 45%); }
+  header { padding:18px clamp(20px,5vw,76px); background:rgba(9,9,13,.88); }
+  .logo-area h1 {color:var(--text);font-size:25px;letter-spacing:-1.2px;}
+  .logo-area h1 .wordmark {color:var(--primary); font-size:inherit; font-weight:600; text-transform:none;letter-spacing:inherit;}
+  #search {border-radius:10px;width:min(340px,40vw);background:#14141a;padding:13px 18px;}
+  #search:focus {box-shadow:0 0 0 3px #c000ff22;}
+  main {padding:32px clamp(20px,5vw,76px) 64px;max-width:1920px;}
+  .intro {position:relative;overflow:hidden;isolation:isolate;min-height:260px;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,68px);border:1px solid #302537;border-radius:18px;background:radial-gradient(ellipse at 90% 20%,#47145c 0%,transparent 55%),linear-gradient(125deg,#16131b,#111116 70%);margin-bottom:42px;}
+  .intro:after {content:"";position:absolute;z-index:-1;width:340px;height:340px;border:1px solid #c000ff30;border-radius:50%;right:-35px;top:-65px;box-shadow:0 0 0 36px #c000ff09,0 0 0 76px #c000ff07,0 0 90px #c000ff15;}
+  .eyebrow {font-size:10px;letter-spacing:3px;font-weight:600;color:#c7a9d4;display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+  .eyebrow span {width:24px;height:3px;border-radius:4px;background:var(--primary);box-shadow:0 0 12px #c000ff88;}
+  .intro h2 {font-size:clamp(30px,4.7vw,64px);letter-spacing:-.05em;line-height:1.05;max-width:700px;font-weight:800;}
+  .intro h2 span {color:var(--primary);}
+  .intro p {margin-top:18px;font-size:14px;line-height:1.6;color:#b5b0bc;max-width:460px;}
+  .catalog-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px;}
+  .catalog-heading h2 {font-size:clamp(20px,2.5vw,28px);letter-spacing:-.8px;}
+  .catalog-heading span {color:var(--text-muted);font-size:12px;}
+  .grid {grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;}
+  .card {border-radius:10px;transition:transform .22s,border-color .22s,box-shadow .22s;}
+  .card:hover,.card:focus-visible {transform:translateY(-4px);border-color:#c000ff90;box-shadow:0 12px 30px #0008;}
+  .card .info {padding:13px;}
+  .card .info h3 {font-size:14px;}
+  .modal-content {background:#14141a;border-radius:16px;border-color:#37303d;}
+  footer {flex-direction:row;gap:24px;padding:34px 20px;background:#09090d;}
+  .flloro-brand {flex-shrink:0;}
+  .flloro-line {width:42px;height:5px;margin-bottom:10px;box-shadow:0 0 10px #c000ff70;}
+  .flloro-text {font-size:28px;gap:6px;white-space:nowrap;}
+  .footer-divider {width:1px;height:38px;background:#c000ff80;}
+  .footer-text {margin:0;text-align:left;line-height:1.6;font-size:12px;}
+  @media(max-width:768px){header{flex-direction:row;flex-wrap:wrap;gap:14px;}#search{width:100%;}.intro{min-height:230px;margin-bottom:28px;}.grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;}.catalog-heading span{display:none;}footer{gap:12px;padding:24px 14px;}.flloro-text{font-size:20px;gap:4px;}.footer-text{font-size:10px;}.flloro-line{width:30px;height:4px;}}
+  @media(max-width:350px){footer{flex-direction:column;}.footer-divider{display:none;}.footer-text{text-align:center;}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo-area">
-    <h1>🎬 LobiStreaming</h1>
-    <span>by Flloro</span>
+    <h1>Lobi<span class="wordmark">Streaming</span></h1>
+    
   </div>
-  <input id="search" type="text" placeholder="Buscar filmes, séries..." />
+  <input id="search" aria-label="Buscar filmes" type="search" placeholder="Buscar filmes..." />
 </header>
 
 <main>
+  <section class="intro"><div class="eyebrow"><span></span> LOBI STREAMING</div><h2>Encontre sua próxima<br> grande história<span>.</span></h2><p>Explore o cinema. Descubra novos favoritos e assista aos trailers.</p></section>
+  <div class="catalog-heading"><h2 id="catalog-title">Filmes populares</h2><span>Explore o catálogo</span></div>
   <div id="status">Carregando catálogo...</div>
   <section id="grid" class="grid"></section>
 </main>
 
 <div id="modal" class="modal hidden">
   <div class="modal-content">
-    <button id="close" class="close">✕</button>
+    <button id="close" class="close" aria-label="Fechar trailer">✕</button>
     <h2 id="modal-title"></h2>
-    <div class="video-wrap"><iframe id="player" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe id="player" title="Trailer do filme" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <p id="modal-overview"></p>
   </div>
 </div>
@@ -335,8 +373,9 @@
     <div class="flloro-line"></div>
     <div class="flloro-text">Flloro <span>Group</span></div>
   </div>
+  <div class="footer-divider" aria-hidden="true"></div>
   <div class="footer-text">
-    &copy; 2024 Lobi Streaming. Uma marca Flloro Group.<br>Todos os direitos reservados.
+    &copy; 2024 Lobi Streaming.<br>Todos os direitos reservados.
   </div>
 </footer>
 
@@ -424,6 +463,7 @@
   let debounce;
   search.addEventListener("input", (e) => {
     clearTimeout(debounce);
+    document.getElementById("catalog-title").textContent = e.target.value.trim() ? "Resultados da busca" : "Filmes populares";
     const q = e.target.value.trim();
     debounce = setTimeout(() => {
       if (!q) loadPopular();
