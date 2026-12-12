@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LobiStreaming | Cinema Dublado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+        }
+
+        .movie-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="flex items-center gap-8">
+            <h1 class="text-2xl font-extrabold tracking-tighter text-red-600 uppercase italic">
+                Lobi<span class="text-white">Streaming</span>
+            </h1>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-gray-400">
+                <button onclick="fetchMovies('popular')" class="hover:text-white transition">Populares</button>
+                <button onclick="fetchMovies('top_rated')" class="hover:text-white transition">Melhores Avaliados</button>
+                <button onclick="fetchMovies('upcoming')" class="hover:text-white transition">Lançamentos</button>
+            </div>
+        </div>
+
+        <form id="searchForm" class="relative group">
+            <input 
+                type="text" 
+                id="searchInput"
+                placeholder="Buscar filmes dublados..." 
+                class="bg-gray-900 border border-gray-700 rounded-full py-2 px-4 pl-10 w-48 md:w-64 focus:outline-none focus:border-red-600 transition-all text-sm"
+            />
+            <i data-lucide="search" class="absolute left-3 top-2.5 text-gray-500 w-4 h-4"></i>
+        </form>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[70vh] w-full flex items-center px-6 md:px-12 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070" 
+                class="w-full h-full object-cover opacity-40" 
+                alt="Cinema Background" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl">
+            <span class="bg-red-600 text-[10px] font-bold px-2 py-1 rounded uppercase mb-4 inline-block tracking-widest">Destaque Dublado</span>
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">Cinema Completo <br/> na sua tela.</h2>
+            <p class="text-gray-300 text-lg mb-8 max-w-lg">Assista aos melhores filmes e séries, totalmente dublados em português, com a melhor qualidade de imagem disponível.</p>
+            <div class="flex gap-4">
+                <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 transition transform hover:scale-105">
+                    <i data-lucide="play" class="fill-current w-4 h-4"></i> Assistir Agora
+                </button>
+                <button class="glass hover:bg-white/10 text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 transition">
+                    <i data-lucide="info" class="w-4 h-4"></i> Mais Info
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Grid -->
+    <main class="px-6 md:px-12 py-12">
+        <div class="flex items-center gap-2 mb-8">
+            <i data-lucide="film" class="text-red-600"></i>
+            <h3 id="categoryTitle" class="text-2xl font-bold capitalize">Populares</h3>
+        </div>
+
+        <div id="loading" class="hidden flex justify-center items-center h-64">
+            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-red-600"></div>
+        </div>
+
+        <div id="movieGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <!-- Movies injected here -->
+        </div>
+    </main>
+
+    <!-- Player Modal -->
+    <div id="playerModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm">
+        <div class="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
+            <button 
+                onclick="closePlayer()"
+                class="absolute top-4 right-4 z-10 p-2 bg-gray-900/80 hover:bg-red-600 rounded-full transition"
+            >
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <iframe 
+                id="videoPlayer"
+                src="" 
+                class="w-full h-full" 
+                allowFullScreen 
+                frameBorder="0"
+            ></iframe>
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-900 py-8 text-center text-gray-500 text-sm">
+        <p>© 2026 LobiStreaming - Conteúdo Dublado em Português</p>
+    </footer>
+
+    <script>
+        const TMDB_API_KEY = '86377966799969666666666666666666'; 
+        const BASE_URL = 'https://api.themoviedb.org/3';
+        const IMAGE_URL = 'https://image.tmdb.org/t/p/w500';
+
+        async function fetchMovies(category = 'popular', query = '') {
+            const grid = document.getElementById('movieGrid');
+            const loader = document.getElementById('loading');
+            const title = document.getElementById('categoryTitle');
+            
+            grid.innerHTML = '';
+            loader.classList.remove('hidden');
+            
+            let url = `${BASE_URL}/movie/${category}?api_key=${TMDB_API_KEY}&language=pt-BR&page=1`;
+            if (query) {
+                url = `${BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&query=${query}&language=pt-BR`;
+                title.innerText = `Resultados para: ${query}`;
+            } else {
+                title.innerText = category.replace('_', ' ');
+            }
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const movies = data.results || [];
+
+                movies.forEach(movie => {
+                    const card = document.createElement('div');
+                    card.className = 'movie-card group relative cursor-pointer transition-transform duration-300 hover:scale-105';
+                    card.onclick = () => openPlayer(movie.id);
+                    
+                    const poster = movie.poster_path ? `${IMAGE_URL}${movie.poster_path}` : 'https://via.placeholder.com/500x750?text=Sem+Poster';
+                    
+                    card.innerHTML = `
+                        <div class="aspect-[2/3] rounded-xl overflow-hidden relative shadow-lg">
+                            <img src="${poster}" class="w-full h-full object-cover" alt="${movie.title}">
+                            <div class="play-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity flex items-center justify-center">
+                                <i data-lucide="play" class="w-12 h-12 text-red-600 fill-current"></i>
+                            </div>
+                            <div class="absolute top-2 right-2 glass px-2 py-1 rounded text-xs flex items-center gap-1">
+                                <i data-lucide="star" class="w-3 h-3 text-yellow-500 fill-current"></i> ${movie.vote_average.toFixed(1)}
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm font-medium truncate group-hover:text-red-500 transition">${movie.title}</p>
+                    `;
+                    grid.appendChild(card);
+                });
+                lucide.createIcons();
+            } catch (error) {
+                console.error("Erro ao carregar filmes:", error);
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        function openPlayer(id) {
+            const modal = document.getElementById('playerModal');
+            const player = document.getElementById('videoPlayer');
+            // Usando vidsrc.to que é a alternativa mais estável para embeds
+            player.src = `https://vidsrc.to/embed/movie?tmdb=${id}`;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePlayer() {
+            const modal = document.getElementById('playerModal');
+            const player = document.getElementById('videoPlayer');
+            player.src = '';
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('searchForm').onsubmit = (e) => {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query) fetchMovies(null, query);
+        };
+
+        // Init
+        window.onload = () => {
+            lucide.createIcons();
+            fetchMovies();
+        };
+    </script>
+</body>
+</html>
